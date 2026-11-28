@@ -1,0 +1,58 @@
+
+# =========================================
+# MAVEN / JAVA BUILD FILES
+# =========================================
+
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# =========================================
+# ENVIRONMENT VARIABLES / SECRETS
+# =========================================
+
+.env
+.env.*
+!.env.example
+
+# Local secret configuration files
+application-local.properties
+application-*.local.properties
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# =========================================
+# IDE FILES
+# =========================================
+
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# =========================================
+# FRONTEND BUILD FILES
+# =========================================
+
+node_modules/
+dist/
+build/
+coverage/
+
+# =========================================
+# OPERATING SYSTEM FILES
+# =========================================
+
+.DS_Store
+Thumbs.db
+desktop.ini

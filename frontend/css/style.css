@@ -1,0 +1,512 @@
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --sidebar: #111827;
+    --sidebar-hover: #374151;
+
+    --background: #f3f4f6;
+    --surface: #ffffff;
+
+    --text: #1f2937;
+    --muted: #6b7280;
+
+    --border: #e5e7eb;
+
+    --danger: #dc2626;
+    --success: #15803d;
+}
+
+/* ================= GENERAL ================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ================= LOGIN / REGISTRATION ================= */
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+    padding: 32px;
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px #00000012;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.brand-icon.small {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+    margin: 0;
+}
+
+.login-card h1 {
+    font-size: 25px;
+    margin: 0 0 6px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 24px;
+}
+
+#loginForm,
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: white;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #2563eb18;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#go,
+#registerButton {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.login-message {
+    min-height: 18px;
+    font-size: 13px;
+    color: var(--danger);
+    overflow-wrap: anywhere;
+}
+
+.auth-switch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.text-button {
+    background: transparent;
+    color: var(--primary);
+    padding: 4px;
+    font-size: 13px;
+}
+
+.text-button:hover {
+    background: transparent;
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+
+/* ================= APPLICATION LAYOUT ================= */
+
+#app {
+    min-height: 100vh;
+}
+
+#sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    background: var(--sidebar);
+    color: white;
+    z-index: 20;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 4px 8px 22px;
+}
+
+.user-info {
+    padding: 15px 10px;
+    margin-bottom: 16px;
+    border-top: 1px solid #374151;
+    border-bottom: 1px solid #374151;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.user-label {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.role-badge {
+    color: #bfdbfe;
+    font-size: 12px;
+}
+
+#nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+#nav button {
+    text-align: left;
+    background: transparent;
+    color: #d1d5db;
+    padding: 11px 12px;
+    border-radius: 7px;
+}
+
+#nav button:hover,
+#nav button.active {
+    background: var(--sidebar-hover);
+    color: white;
+}
+
+.logout-btn {
+    background: #991b1b;
+    margin-top: 15px;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+
+/* ================= MAIN CONTENT ================= */
+
+.main-area {
+    margin-left: 250px;
+    padding: 26px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.topbar h1 {
+    margin: 0 0 5px;
+    font-size: 25px;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 19px;
+}
+
+.message {
+    min-height: 24px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+.message.success {
+    color: var(--success);
+}
+
+
+/* ================= FORMS ================= */
+
+.data-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    background: var(--surface);
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 4px #00000008;
+}
+
+.field {
+    flex: 1 1 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field.checkbox-field {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.checkbox-field input {
+    width: auto;
+}
+
+.data-form button {
+    min-height: 42px;
+}
+
+
+/* ================= TABLES ================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px #00000008;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #f9fafb;
+    color: #4b5563;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    color: #374151;
+}
+
+td button {
+    padding: 6px 9px;
+    margin: 2px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+td button.danger {
+    background: var(--danger);
+}
+
+
+/* ================= DASHBOARD CARDS ================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 1px 5px #00000008;
+    border: 1px solid var(--border);
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 27px;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.card p {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+
+/* ================= EMPTY STATE / PAGINATION ================= */
+
+.empty-state {
+    color: var(--muted);
+    padding: 24px;
+    background: white;
+    border-radius: 9px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 18px;
+}
+
+.pagination span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 760px) {
+
+    #sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    #sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-area {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .data-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .field {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .login-card {
+        padding: 23px;
+    }
+
+    .main-area {
+        padding: 13px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-switch {
+        font-size: 12px;
+    }
+}
