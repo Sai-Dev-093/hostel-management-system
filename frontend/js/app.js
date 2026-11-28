@@ -5,7 +5,7 @@
    1. CONFIGURATION AND COMMON VARIABLES
 ========================================= */
 
-const API_BASE_URL = "http://localhost:8080/api";
+const API_BASE_URL ="https://hostel-management-system-production-a63c9ecd.up.railway.app/api";
 
 const $ = selector => document.querySelector(selector);
 
