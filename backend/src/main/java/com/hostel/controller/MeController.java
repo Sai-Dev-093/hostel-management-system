@@ -1,4 +1,3 @@
-
 package com.hostel.controller;
 
 import com.hostel.dto.Dtos.StudentResponse;
@@ -29,11 +28,7 @@ public class MeController {
     private final AttendanceService attendance;
 
 
-    // =========================================
-    // 1. GET MY PROFILE
-    // GET /api/me
-    // =========================================
-
+    // Get logged-in student's profile
     @GetMapping
     public StudentResponse me(Principal principal) {
 
@@ -43,11 +38,7 @@ public class MeController {
     }
 
 
-    // =========================================
-    // 2. GET MY COMPLAINTS
-    // GET /api/me/complaints
-    // =========================================
-
+    // Get logged-in student's complaints
     @GetMapping("/complaints")
     public List<ComplaintResponse> myComplaints(
             Principal principal
@@ -57,11 +48,7 @@ public class MeController {
     }
 
 
-    // =========================================
-    // 3. GET MY PAYMENTS
-    // GET /api/me/payments
-    // =========================================
-
+    // Get logged-in student's payments
     @GetMapping("/payments")
     public List<PaymentResponse> myPayments(
             Principal principal
@@ -71,11 +58,7 @@ public class MeController {
     }
 
 
-    // =========================================
-    // 4. GET MY ATTENDANCE
-    // GET /api/me/attendance
-    // =========================================
-
+    // Get logged-in student's attendance
     @GetMapping("/attendance")
     public List<AttendanceResponse> myAttendance(
             Principal principal
@@ -83,5 +66,4 @@ public class MeController {
 
         return attendance.mine(principal.getName());
     }
-
 }

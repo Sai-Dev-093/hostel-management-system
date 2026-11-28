@@ -18,9 +18,17 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class Student {
 
+    // =========================================
+    // 1. PRIMARY KEY
+    // =========================================
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    // =========================================
+    // 2. STUDENT DETAILS
+    // =========================================
 
     @Column(nullable = false, length = 100)
     private String name;
@@ -34,15 +42,34 @@ public class Student {
     @Column(length = 100)
     private String course;
 
+    // =========================================
+    // 3. STUDENT ACCOUNT STATUS
+    // =========================================
+
     @Column(nullable = false)
     private boolean active = true;
+
+    // =========================================
+    // 4. STUDENT - ROOM RELATIONSHIP
+    // =========================================
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "room_id")
     private Room room;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", unique = true)
+    // =========================================
+    // 5. STUDENT - USER RELATIONSHIP
+    // =========================================
+
+    @OneToOne(
+            fetch = FetchType.LAZY,
+            optional = false
+    )
+    @JoinColumn(
+            name = "user_id",
+            nullable = false,
+            unique = true
+    )
     @JsonIgnore
     private User user;
 }

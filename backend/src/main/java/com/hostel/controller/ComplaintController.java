@@ -25,9 +25,9 @@ public class ComplaintController {
 
     private final ComplaintService svc;
 
-
     // =========================================
-    // 1. STUDENT SUBMITS COMPLAINT
+    // 1. SUBMIT COMPLAINT
+    // STUDENT ONLY
     // POST /api/complaints
     // =========================================
 
@@ -44,9 +44,9 @@ public class ComplaintController {
         );
     }
 
-
     // =========================================
-    // 2. ADMIN / WARDEN LIST COMPLAINTS
+    // 2. GET ALL COMPLAINTS
+    // ADMIN / WARDEN
     // GET /api/complaints
     // =========================================
 
@@ -59,9 +59,9 @@ public class ComplaintController {
         return svc.list(status);
     }
 
-
     // =========================================
-    // 3. ADMIN / WARDEN UPDATE STATUS
+    // 3. UPDATE COMPLAINT STATUS
+    // ADMIN / WARDEN
     // PATCH /api/complaints/{id}/status
     // =========================================
 
@@ -73,5 +73,4 @@ public class ComplaintController {
 
         return svc.updateStatus(id, status);
     }
-
 }

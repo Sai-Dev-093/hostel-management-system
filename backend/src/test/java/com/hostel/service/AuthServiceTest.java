@@ -1,5 +1,5 @@
 
-package com.hostel;
+package com.hostel.service;
 
 import com.hostel.dto.Dtos.AuthResponse;
 import com.hostel.dto.Dtos.LoginRequest;
@@ -11,7 +11,6 @@ import com.hostel.exception.ApiException;
 
 import com.hostel.repository.UserRepository;
 import com.hostel.security.JwtUtil;
-import com.hostel.service.AuthService;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

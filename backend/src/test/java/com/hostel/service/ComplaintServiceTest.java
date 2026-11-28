@@ -1,5 +1,5 @@
 
-package com.hostel;
+package com.hostel.service;
 
 import com.hostel.dto.Dtos.ComplaintRequest;
 import com.hostel.dto.Dtos.ComplaintResponse;
@@ -10,8 +10,6 @@ import com.hostel.entity.Student;
 import com.hostel.exception.ApiException;
 
 import com.hostel.repository.ComplaintRepository;
-import com.hostel.service.ComplaintService;
-import com.hostel.service.StudentService;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

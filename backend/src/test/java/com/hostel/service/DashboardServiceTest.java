@@ -1,5 +1,5 @@
 
-package com.hostel;
+package com.hostel.service;
 
 import com.hostel.dto.Dtos.DashboardDto;
 
@@ -10,8 +10,6 @@ import com.hostel.repository.ComplaintRepository;
 import com.hostel.repository.PaymentRepository;
 import com.hostel.repository.RoomRepository;
 import com.hostel.repository.StudentRepository;
-
-import com.hostel.service.DashboardService;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

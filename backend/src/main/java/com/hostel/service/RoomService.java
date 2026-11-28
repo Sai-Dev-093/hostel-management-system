@@ -24,7 +24,6 @@ public class RoomService {
     private final RoomRepository rooms;
     private final StudentRepository students;
 
-
     // =========================================
     // 1. CREATE ROOM
     // =========================================
@@ -35,7 +34,9 @@ public class RoomService {
         if (room == null ||
                 !StringUtils.hasText(room.getRoomNumber())) {
 
-            throw ApiException.bad("Room number is required");
+            throw ApiException.bad(
+                    "Room number is required"
+            );
         }
 
         if (room.getCapacity() <= 0) {
@@ -45,17 +46,20 @@ public class RoomService {
             );
         }
 
+        // Always initialize a new room with zero occupancy.
         room.setId(null);
         room.setRoomNumber(room.getRoomNumber().trim());
         room.setOccupied(0);
 
         Room savedRoom = rooms.save(room);
 
-        log.info("Room created: {}", savedRoom.getRoomNumber());
+        log.info(
+                "Room created: {}",
+                savedRoom.getRoomNumber()
+        );
 
         return savedRoom;
     }
-
 
     // =========================================
     // 2. GET ALL ROOMS
@@ -67,7 +71,6 @@ public class RoomService {
         return rooms.findAll();
     }
 
-
     // =========================================
     // 3. ALLOCATE ROOM TO STUDENT
     // =========================================
@@ -75,15 +78,14 @@ public class RoomService {
     @Transactional
     public Student allocate(Long roomId, Long studentId) {
 
-        // First lock and find the student.
+        // Step 1: Lock and find the student.
         Student student = students.findByIdForUpdate(studentId)
                 .filter(Student::isActive)
                 .orElseThrow(() ->
                         ApiException.notFound("Active student")
                 );
 
-        // Check whether the student already has a room
-        // BEFORE accessing the RoomRepository.
+        // Step 2: Check whether the student already has a room.
         if (student.getRoom() != null) {
 
             throw ApiException.bad(
@@ -91,13 +93,13 @@ public class RoomService {
             );
         }
 
-        // Now lock and find the requested room.
+        // Step 3: Lock and find the requested room.
         Room room = rooms.findByIdForUpdate(roomId)
                 .orElseThrow(() ->
                         ApiException.notFound("Room")
                 );
 
-        // Validate room capacity.
+        // Step 4: Validate room capacity.
         if (room.getCapacity() <= 0) {
 
             throw ApiException.bad(
@@ -105,18 +107,30 @@ public class RoomService {
             );
         }
 
-        if (room.getOccupied() >= room.getCapacity()) {
+        // Step 5: Check occupancy consistency.
+        if (room.getOccupied() < 0 ||
+                room.getOccupied() > room.getCapacity()) {
 
-            throw ApiException.bad("Room is full");
+            throw ApiException.bad(
+                    "Room occupancy data is inconsistent"
+            );
         }
 
-        // Update room occupancy.
+        // Step 6: Check whether the room is full.
+        if (room.getOccupied() == room.getCapacity()) {
+
+            throw ApiException.bad(
+                    "Room is full"
+            );
+        }
+
+        // Step 7: Increase room occupancy.
         room.setOccupied(room.getOccupied() + 1);
 
-        // Establish the student-room relationship.
+        // Step 8: Assign room to student.
         student.setRoom(room);
 
-        // Save both changes in the same transaction.
+        // Step 9: Save both changes in the same transaction.
         rooms.save(room);
         students.save(student);
 
@@ -129,7 +143,6 @@ public class RoomService {
         return student;
     }
 
-
     // =========================================
     // 4. VACATE ROOM
     // =========================================
@@ -137,39 +150,60 @@ public class RoomService {
     @Transactional
     public Student vacate(Long studentId) {
 
-        // Lock and find student.
+        // Step 1: Lock and find the student.
         Student student = students.findByIdForUpdate(studentId)
                 .orElseThrow(() ->
                         ApiException.notFound("Student")
                 );
 
+        // Step 2: Get the student's current room.
         Room room = student.getRoom();
 
         if (room == null) {
 
-            throw ApiException.bad("Student has no room");
+            throw ApiException.bad(
+                    "Student has no room"
+            );
         }
 
-        // Lock the student's current room.
+        // Step 3: Lock the student's current room.
         room = rooms.findByIdForUpdate(room.getId())
                 .orElseThrow(() ->
                         ApiException.notFound("Room")
                 );
 
-        if (room.getOccupied() <= 0) {
+        // Step 4: Validate room capacity.
+        if (room.getCapacity() <= 0) {
+
+            throw ApiException.bad(
+                    "Room has an invalid capacity"
+            );
+        }
+
+        // Step 5: Check occupancy consistency.
+        if (room.getOccupied() < 0 ||
+                room.getOccupied() > room.getCapacity()) {
 
             throw ApiException.bad(
                     "Room occupancy data is inconsistent"
             );
         }
 
-        // Decrease room occupancy.
+        // Step 6: Check whether occupancy can be decreased.
+        if (room.getOccupied() == 0) {
+
+            throw ApiException.bad(
+                    "Room occupancy data is inconsistent"
+            );
+        }
+
+        // Step 7: Decrease room occupancy.
         room.setOccupied(room.getOccupied() - 1);
 
-        // Remove room from student.
+        // Step 8: Remove room from student.
         student.setRoom(null);
 
-        // Save both changes.
+        // Step 9: Save both changes in the same transaction.
         rooms.save(room);
         students.save(student);
 

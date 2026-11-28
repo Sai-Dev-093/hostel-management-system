@@ -24,10 +24,10 @@ public class PaymentController {
 
     private final PaymentService svc;
 
-
     // =========================================
     // 1. CREATE PAYMENT
     // POST /api/payments
+    // ADMIN / WARDEN
     // =========================================
 
     @PostMapping
@@ -39,10 +39,10 @@ public class PaymentController {
         return svc.create(request);
     }
 
-
     // =========================================
     // 2. GET ALL PAYMENTS
     // GET /api/payments
+    // ADMIN / WARDEN
     // =========================================
 
     @GetMapping
@@ -54,10 +54,10 @@ public class PaymentController {
         return svc.list(status);
     }
 
-
     // =========================================
     // 3. MARK PAYMENT AS PAID
     // PATCH /api/payments/{id}/pay
+    // ADMIN / WARDEN
     // =========================================
 
     @PatchMapping("/{id}/pay")
@@ -67,5 +67,4 @@ public class PaymentController {
 
         return svc.markPaid(id);
     }
-
 }

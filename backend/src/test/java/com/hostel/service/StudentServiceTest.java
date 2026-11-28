@@ -1,5 +1,5 @@
 
-package com.hostel;
+package com.hostel.service;
 
 import com.hostel.dto.Dtos.StudentRequest;
 import com.hostel.entity.Role;
@@ -8,8 +8,6 @@ import com.hostel.entity.User;
 import com.hostel.exception.ApiException;
 import com.hostel.repository.StudentRepository;
 import com.hostel.repository.UserRepository;
-import com.hostel.service.RoomService;
-import com.hostel.service.StudentService;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

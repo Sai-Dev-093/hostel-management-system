@@ -1,10 +1,9 @@
 
-package com.hostel;
+package com.hostel.service;
 
 import com.hostel.entity.Notice;
 import com.hostel.exception.ApiException;
 import com.hostel.repository.NoticeRepository;
-import com.hostel.service.NoticeService;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
